@@ -9,9 +9,10 @@ Out of the box it watches:
 
 | Watch | What | How |
 | --- | --- | --- |
-| `steam-frame-ergo` | **Steam Frame Ergonomic Accessories Kit** (package `1727363`, Poland) | Steam hardware stock API |
+| `keybay-w80` | **[KeyBay W80 Keyboard Kit](https://keybay.tech/products/gb-w80-keyboard-kit)**, all variants | Shopify `products/<handle>.js` |
+| `steam-frame-ergo` | Steam Frame Ergonomic Accessories Kit (package `1727363`, Poland; paused by default) | Steam hardware stock API |
 | `steam-frame` | Steam Frame 256GB / 1TB, PSU, Replacement Kit (paused by default) | Steam hardware stock API |
-| `angrymiao` | the whole [Angry Miao store](https://store.angrymiao.com) | Shopify `products.json` |
+| `angrymiao` | the whole [Angry Miao store](https://store.angrymiao.com) (paused by default) | Shopify `products.json` |
 
 Supported sources:
 

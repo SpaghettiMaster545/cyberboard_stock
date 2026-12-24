@@ -30,6 +30,18 @@
   "requestDelayMs": 400,
   "watches": [
     {
+      "id": "keybay-w80",
+      "type": "shopify",
+      "name": "KeyBay W80 Keyboard Kit",
+      "store": "https://keybay.tech",
+      "products": [
+        "gb-w80-keyboard-kit"
+      ],
+      "url": "https://keybay.tech/products/gb-w80-keyboard-kit?variant=69049996542227",
+      "currency": "CAD",
+      "intervalSeconds": 30
+    },
+    {
       "id": "steam-frame-ergo",
       "type": "steam",
       "name": "Steam Frame – Ergonomic Kit",
@@ -39,6 +51,7 @@
         1727363
       ],
       "intervalSeconds": 45,
+      "enabled": false,
       "note": "Ergonomic Kit można kupić tylko razem ze Steam Frame w koszyku (albo gdy masz już Frame na koncie Steam)."
     },
     {
@@ -66,7 +79,8 @@
         "cyberboard-collection"
       ],
       "currency": "USD",
-      "intervalSeconds": 60
+      "intervalSeconds": 60,
+      "enabled": false
     }
   ]
 }
