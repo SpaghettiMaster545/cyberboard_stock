@@ -58,8 +58,40 @@ async function fetchPaged(baseUrl) {
 }
 
 /**
- * Fetch all products the user asked to watch (whole store or specific collections),
- * de-duplicated by product handle.
+ * Fetch a single product by its page URL, from any Shopify store. If the URL has
+ * a ?variant=ID, only that variant is kept; otherwise all variants are.
+ *
+ * Uses /products/<handle>.js because the .json version may omit `available`.
+ */
+async function fetchProductByUrl(productUrl) {
+  const url = new URL(productUrl);
+  const match = url.pathname.match(/\/products\/([^/]+)/);
+  if (!match) throw new Error(`Not a product URL: ${productUrl}`);
+
+  const data = await fetchJson(`${url.origin}/products/${match[1]}.js`);
+  const variantId = url.searchParams.get('variant');
+  const variants = (data.variants || []).filter(
+    (v) => !variantId || String(v.id) === variantId
+  );
+  if (variants.length === 0) {
+    throw new Error(`Variant ${variantId || '(any)'} not found for ${productUrl}`);
+  }
+
+  return {
+    title: data.title,
+    handle: data.handle,
+    store: url.origin,
+    // .js prices are in cents, products.json prices are decimal strings.
+    variants: variants.map((v) => ({
+      ...v,
+      price: v.price != null ? (v.price / 100).toFixed(2) : null
+    }))
+  };
+}
+
+/**
+ * Fetch all products the user asked to watch (whole store, specific collections
+ * and/or single product URLs). Store products are de-duplicated by handle.
  *
  * @returns {Promise<Array>} list of Shopify product objects
  */
@@ -75,9 +107,11 @@ export async function fetchAllWatched() {
     }
   }
 
-  if (sources.length === 0) {
+  const productUrls = config.watch.products || [];
+
+  if (sources.length === 0 && productUrls.length === 0) {
     throw new Error(
-      'Nothing to watch. Set watch.allProducts=true or add collection handles in config.json.'
+      'Nothing to watch. Set watch.allProducts=true, or add collection handles or product URLs in config.json.'
     );
   }
 
@@ -87,5 +121,11 @@ export async function fetchAllWatched() {
     for (const p of products) byHandle.set(p.handle, p);
     await sleep(config.requestDelayMs);
   }
-  return [...byHandle.values()];
+
+  const singles = [];
+  for (const productUrl of productUrls) {
+    singles.push(await fetchProductByUrl(productUrl));
+    await sleep(config.requestDelayMs);
+  }
+  return [...byHandle.values(), ...singles];
 }

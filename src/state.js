@@ -35,7 +35,8 @@ function scopeMeta(store) {
     schemaVersion: 2,
     store,
     allProducts: !!config.watch.allProducts,
-    collections: [...(config.watch.collections || [])].sort()
+    collections: [...(config.watch.collections || [])].sort(),
+    products: [...(config.watch.products || [])].sort()
   };
 }
 
@@ -53,6 +54,8 @@ export function isStateCompatible(savedState, store) {
 export function buildState(products, store) {
   const variants = {};
   for (const p of products) {
+    // Products watched by URL can come from a different store.
+    const base = p.store || store;
     for (const v of p.variants || []) {
       variants[String(v.id)] = {
         productTitle: p.title,
@@ -60,7 +63,7 @@ export function buildState(products, store) {
         variantTitle: v.title,
         available: !!v.available,
         price: v.price != null ? String(v.price) : null,
-        url: `${store}/products/${p.handle}?variant=${v.id}`
+        url: `${base}/products/${p.handle}?variant=${v.id}`
       };
     }
   }
