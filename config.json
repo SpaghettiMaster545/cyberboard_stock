@@ -1,8 +1,11 @@
 {
   "store": "https://store.angrymiao.com",
   "watch": {
-    "collections": ["cyberboard-collection"],
-    "allProducts": true
+    "collections": [],
+    "allProducts": false,
+    "products": [
+      "https://keybay.tech/products/gb-w80-keyboard-kit?variant=69049996542227"
+    ]
   },
   "pollIntervalSeconds": 20,
   "notifyOn": {

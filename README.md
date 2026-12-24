@@ -200,8 +200,11 @@ The `data/` volume keeps the baseline across restarts.
   {
     "store": "https://store.angrymiao.com",
     "watch": {
-      "collections": ["cyberboard-collection"],
-      "allProducts": true
+      "collections": [],
+      "allProducts": false,
+      "products": [
+        "https://keybay.tech/products/gb-w80-keyboard-kit?variant=69049996542227"
+      ]
     },
     "pollIntervalSeconds": 20,
     "notifyOn": {
@@ -219,6 +222,7 @@ The `data/` volume keeps the baseline across restarts.
   | --- | --- |
   | `watch.collections` | Collection handles to monitor. Add more, e.g. `['cyberboard-collection', 'cyberblade']`. |
   | `watch.allProducts` | Set `true` to monitor the **entire store** (all ~120+ products) instead of specific collections. |
+  | `watch.products` | Product page URLs to monitor, from **any** Shopify store. With `?variant=ID` only that variant is tracked; without it, all variants are. |
   | `pollIntervalSeconds` | Interval for watch mode. Default is now **20** for the Oracle VM. |
   | `notifyOn.*` | Toggle which change types trigger a message. |
   | `requestDelayMs` | Small delay between requests to be polite to the store. |
